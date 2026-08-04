@@ -1,0 +1,30 @@
+[
+  {
+    "question": "What should I verify before replaying a failed event?",
+    "expected_document_id": "event-replay"
+  },
+  {
+    "question": "A lane device is not responding. When is recovery complete?",
+    "expected_document_id": "gate-outage"
+  },
+  {
+    "question": "How should a duplicated billing event be handled?",
+    "expected_document_id": "billing-discrepancy"
+  },
+  {
+    "question": "Which fields are required for privileged access?",
+    "expected_document_id": "access-review"
+  },
+  {
+    "question": "Can I bulk replay messages while the dependency is unhealthy?",
+    "expected_document_id": "event-replay"
+  },
+  {
+    "question": "Who won the football championship?",
+    "expected_document_id": null
+  },
+  {
+    "question": "What ingredients should I use for a chocolate cake?",
+    "expected_document_id": null
+  }
+]
