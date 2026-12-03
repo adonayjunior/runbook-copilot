@@ -85,7 +85,7 @@ LLM_PROVIDER=openai_compatible LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=
 
 ## Results
 
-Measured on 2026-12-03 on Windows 11, Python 3.14.6 (CI runs 3.12), laptop RTX 3050 6 GB. Embeddings: `BAAI/bge-small-en-v1.5` on CPU through FastEmbed 0.9.1. LLM: `qwen2.5:3b` on Ollama 0.40.19 (GPU). Latency depends on the machine. Raw reports with every failure are in [`evaluation/results/`](evaluation/results/).
+Measured on 2026-12-03 on Windows 11 with Python 3.14.6, which is outside the range declared in `pyproject.toml` (CI and the Docker image use 3.12), on a laptop RTX 3050 6 GB. Embeddings: `BAAI/bge-small-en-v1.5` on CPU through FastEmbed 0.9.1. LLM: `qwen2.5:3b` on Ollama 0.40.19 (GPU). Latency depends on the machine. Raw reports with every failure are in [`evaluation/results/`](evaluation/results/).
 
 ### Retrieval, extractive answers: test split (22 cases)
 
