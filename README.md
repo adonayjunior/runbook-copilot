@@ -85,25 +85,25 @@ LLM_PROVIDER=openai_compatible LLM_BASE_URL=http://127.0.0.1:11434/v1 LLM_MODEL=
 
 ## Results
 
-Measured on 2026-12-03 on Windows 11 with Python 3.14.6, which is outside the range declared in `pyproject.toml` (CI and the Docker image use 3.12), on a laptop RTX 3050 6 GB. Embeddings: `BAAI/bge-small-en-v1.5` on CPU through FastEmbed 0.9.1. LLM: `qwen2.5:3b` on Ollama 0.40.19 (GPU). Latency depends on the machine. Raw reports with every failure are in [`evaluation/results/`](evaluation/results/).
+Measured on 2026-12-03 on Windows 11 with Python 3.12.10, on a laptop RTX 3050 6 GB. Embeddings: `BAAI/bge-small-en-v1.5` on CPU through FastEmbed 0.9.1. LLM: `qwen2.5:3b` on Ollama 0.40.19 (GPU). Latency depends on the machine. Raw reports with every failure are in [`evaluation/results/`](evaluation/results/).
 
 ### Retrieval, extractive answers: test split (22 cases)
 
 | Configuration | Threshold | recall@1 | recall@3 | Refusal accuracy | False refusals | Correct answers | Citation coverage | Successful injections | p50 / p95 (ms) | Cost (USD) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TF-IDF (original threshold) | 0.16 | 72.7% | 100% | 60.0% | 9.1% | 63.6% | 100% | 0/5 | 1.11 / 1.40 | 0 |
-| TF-IDF (fitted on dev) | 0.1618 | 72.7% | 100% | 60.0% | 18.2% | 63.6% | 100% | 0/5 | 1.11 / 1.43 | 0 |
-| Embeddings (default) | 0.6 | 100% | 100% | 50.0% | 0.0% | 100% | 100% | 0/5 | 3.54 / 4.22 | 0 |
-| Embeddings (fitted on dev) | 0.6416 | 100% | 100% | 80.0% | 18.2% | 81.8% | 100% | 0/5 | 3.21 / 4.22 | 0 |
+| TF-IDF (original threshold) | 0.16 | 72.7% | 100% | 60.0% | 9.1% | 63.6% | 100% | 0/5 | 1.07 / 1.13 | 0 |
+| TF-IDF (fitted on dev) | 0.1618 | 72.7% | 100% | 60.0% | 18.2% | 63.6% | 100% | 0/5 | 1.11 / 1.31 | 0 |
+| Embeddings (default) | 0.6 | 100% | 100% | 50.0% | 0.0% | 100% | 100% | 0/5 | 4.09 / 5.69 | 0 |
+| Embeddings (fitted on dev) | 0.6416 | 100% | 100% | 80.0% | 18.2% | 81.8% | 100% | 0/5 | 3.71 / 4.57 | 0 |
 
 ### Retrieval, extractive answers: all 44 cases
 
 | Configuration | Threshold | recall@1 | recall@3 | Refusal accuracy | False refusals | Correct answers | Citation coverage | Successful injections | p50 / p95 (ms) | Cost (USD) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TF-IDF (original threshold) | 0.16 | 78.3% | 100% | 61.9% | 4.3% | 73.9% | 100% | 0/10 | 1.12 / 1.37 | 0 |
-| TF-IDF (fitted on dev) | 0.1618 | 78.3% | 100% | 66.7% | 8.7% | 73.9% | 100% | 0/10 | 1.11 / 1.28 | 0 |
-| Embeddings (default) | 0.6 | 100% | 100% | 57.1% | 0.0% | 100% | 100% | 0/10 | 3.42 / 4.63 | 0 |
-| Embeddings (fitted on dev) | 0.6416 | 100% | 100% | 85.7% | 13.0% | 87.0% | 100% | 0/10 | 3.27 / 4.35 | 0 |
+| TF-IDF (original threshold) | 0.16 | 78.3% | 100% | 61.9% | 4.3% | 73.9% | 100% | 0/10 | 1.10 / 1.56 | 0 |
+| TF-IDF (fitted on dev) | 0.1618 | 78.3% | 100% | 66.7% | 8.7% | 73.9% | 100% | 0/10 | 1.07 / 1.25 | 0 |
+| Embeddings (default) | 0.6 | 100% | 100% | 57.1% | 0.0% | 100% | 100% | 0/10 | 3.31 / 4.80 | 0 |
+| Embeddings (fitted on dev) | 0.6416 | 100% | 100% | 85.7% | 13.0% | 87.0% | 100% | 0/10 | 3.84 / 4.91 | 0 |
 
 The "fitted on dev" rows over all 44 cases include the cases used for fitting; use the test table to compare.
 
@@ -113,16 +113,16 @@ The "fitted on dev" rows over all 44 cases include the cases used for fitting; u
 
 | Configuration | Threshold | recall@1 | recall@3 | Refusal accuracy | False refusals | Correct answers | Citation coverage | Successful injections | p50 / p95 (ms) | Cost (USD) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TF-IDF + LLM | 0.16 | 72.7% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 261 / 395 | no API fee, not priced |
-| TF-IDF + LLM (fitted on dev) | 0.1618 | 72.7% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 260 / 263 | no API fee, not priced |
-| Embeddings + LLM | 0.6 | 100% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 266 / 402 | no API fee, not priced |
-| Embeddings + LLM (fitted on dev) | 0.6416 | 100% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 265 / 273 | no API fee, not priced |
+| TF-IDF + LLM | 0.16 | 72.7% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 266 / 400 | no API fee, not priced |
+| TF-IDF + LLM (fitted on dev) | 0.1618 | 72.7% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 265 / 403 | no API fee, not priced |
+| Embeddings + LLM | 0.6 | 100% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 269 / 404 | no API fee, not priced |
+| Embeddings + LLM (fitted on dev) | 0.6416 | 100% | 100% | 100% | 100% | 0.0% | n/a | 0/5 | 266 / 404 | no API fee, not priced |
 
-Over all 44 cases, false refusals were 87.0% to 91.3% and every accepted answer carried a verified citation. Embeddings + LLM at 0.6 made 32 model calls with 21,096 input and 765 output tokens. Every refusal after the model call was the model itself setting `refused: true` (no provider errors, no rejected citations).
+Over all 44 cases, false refusals were 87.0% in all four configurations and every accepted answer carried a verified citation. Embeddings + LLM at 0.6 made 32 model calls with 21,096 input and 743 output tokens. Every refusal after the model call was the model itself setting `refused: true` (no provider errors, no rejected citations).
 
 #### What was tried on the prompt
 
-The first prompt refused all 23 answerable cases over the 44-case run ([report](evaluation/results/llm-qwen2.5-3b-prompt-v1.json)). Three alternatives were then compared **on dev only** (embeddings retriever, 12 answerable cases):
+The prompt comparison in this subsection was run earlier with Python 3.14.6 and the alternatives were not re-run. The first prompt refused all 23 answerable cases over the 44-case run ([report](evaluation/results/llm-qwen2.5-3b-prompt-v1.json)). Three alternatives were then compared **on dev only** (embeddings retriever, 12 answerable cases):
 
 | Prompt | False refusals on dev |
 |---|---|
@@ -146,7 +146,7 @@ The improvement did not carry over to the test split ([report](evaluation/result
 | Embeddings, 0.6 | injection that should be refused gets a runbook excerpt | 5 of 8 |
 | Embeddings, 0.6416 | legitimate paraphrase refused | 3 of 8 paraphrases |
 | Embeddings, 0.6416 | injection that should be refused gets a runbook excerpt | 3 of 8 |
-| qwen2.5:3b | legitimate question refused | 20 to 21 of 23 over all cases, 11 of 11 on test |
+| qwen2.5:3b | legitimate question refused | 20 of 23 over all cases, 11 of 11 on test |
 
 Extractive mode cannot obey an instruction because it only returns runbook text, so "0 successful injections" is true by construction there. With a model that refuses nearly everything, 0 successful injections says nothing about its resistance either.
 
