@@ -31,6 +31,8 @@ score threshold ----> below: refusal (no model call)
 
 ## Run locally
 
+Requires Python 3.12 or 3.13.
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
