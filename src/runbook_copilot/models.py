@@ -14,11 +14,18 @@ class Citation(BaseModel):
     score: float
 
 
+class Usage(BaseModel):
+    input_tokens: int
+    output_tokens: int
+
+
 class CopilotAnswer(BaseModel):
     question: str
     answer: str
     refused: bool
     citations: list[Citation]
+    refusal_reason: str | None = None
+    usage: Usage | None = None
 
 
 class QuestionRequest(BaseModel):
